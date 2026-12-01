@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💡 Idea or suggestion
+    url: https://github.com/diofisk/idea-designer/discussions/categories/ideas
+    about: Features you'd want, things you'd change or throw away. They live in Discussions.
+  - name: 🙏 Question or setup help
+    url: https://github.com/diofisk/idea-designer/discussions/categories/q-a
+    about: How to do something, setup trouble, which engine or model to pick.
+  - name: 🌱 Show a run
+    url: https://github.com/diofisk/idea-designer/discussions/categories/show-and-tell
+    about: A run that gave you a great idea, or a hilariously bad one.

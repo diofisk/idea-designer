@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!-- © 2026 Dionis Kolaj. Free software under the GNU AGPL, version 3 or later. Made by scripts/website-pages.mjs from scripts/website-text.mjs: edit those, not this. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Designer · Da un’idea di una riga a un design su misura per il tuo progetto</title>
+<meta name="description" content="Indica a Idea Designer un progetto, pianta un seme di una riga: legge quello che c’è, immagina direzioni, le giudica e progetta quella che scegli, fino a una consegna pronta da usare. Per Windows, funziona con il tuo Claude Code, Codex o OpenCode. Gratuito e open source.">
+<meta name="theme-color" content="#0e1320">
+<meta name="color-scheme" content="dark">
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="alternate" hreflang="it" href="../it/index.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style/main.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../scripts/main.js" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Idea Designer · Pianta un seme. Ottieni un design su misura.">
+<meta property="og:description" content="Entra un’idea di una riga, esce un design fatto per il tuo progetto. Windows, la tua AI, gratuito e open source.">
+</head>
+<body>
+<a class="skip" href="#story">Vai al contenuto</a>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top" aria-label="Idea Designer, torna in cima"><svg class="seed" viewBox="0 0 48 48" aria-hidden="true"><path class="s-stem" d="M24 23 V15"/><path class="s-leaf" d="M0 0 C0 -6 5 -9 11 -9 C11 -3 7 0 0 0 Z" transform="translate(24 18)"/><path class="s-body" d="M24 46 C13.5 46 8 40 8 33 C8 26.5 14 22 24 22 C34 22 40 26.5 40 33 C40 40 34.5 46 24 46 Z"/><circle class="s-eye" cx="19" cy="33.5" r="2.1"/><circle class="s-eye" cx="29" cy="33.5" r="2.1"/></svg><span>Idea Designer</span></a>
+  <nav class="bar-nav">
+    <a href="#how">Come funziona</a>
+    <a href="#free">Open source</a>
+    <a href="#faq">Domande</a>
+    <a class="lang" href="../index.html" hreflang="en" title="Read in English">EN</a>
+    <a class="bar-gh" href="https://github.com/diofisk/idea-designer" rel="noopener" aria-label="GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+    <a class="bar-cta" href="https://github.com/diofisk/idea-designer/releases/latest/download/Idea-Designer-Setup.exe" rel="noopener">Scarica</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- The story: one sticky backdrop whose colour wipes from chapter to chapter, the chapters on the left, the app's
+       window on the right acting out each one, and the seed growing as the run does. -->
+  <section class="story" id="story" aria-label="Cosa fa Idea Designer">
+    <div class="backdrop" aria-hidden="true">
+      <div class="layer t-ink" data-i="0"></div>
+      <div class="layer t-paper wipe" data-i="1"><span class="ghost">Legge</span></div>
+      <div class="layer t-blue wipe" data-i="2"><span class="ghost">Immagina</span></div>
+      <div class="layer t-ink wipe" data-i="3"><span class="ghost">Giudica</span></div>
+      <div class="layer t-paper wipe" data-i="4"><span class="ghost">Progetta</span></div>
+      <div class="layer t-blue wipe" data-i="5"><span class="ghost">Consegna</span></div>
+      <div class="layer t-ink wipe" data-i="6"><span class="ghost">Ricorda</span></div>
+    </div>
+
+    <div class="story-grid">
+      <div class="chapters">
+        <article class="cap hero" data-i="0" data-tone="ink" data-grow="0">
+          <div class="hero-word">
+            <h1 class="word"><span>seme</span></h1>
+            <p class="def"><i>(s.m.)</i> l’idea di una riga da cui parti.</p>
+          </div>
+          <p class="lead">Idea Designer lo fa crescere fino a <strong>un design su misura per il tuo progetto.</strong></p>
+          <div class="ctas">
+            <a class="btn primary" href="https://github.com/diofisk/idea-designer/releases/latest/download/Idea-Designer-Setup.exe" rel="noopener">Scarica per Windows</a>
+            <a class="btn ghost-btn" href="https://github.com/diofisk/idea-designer" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Codice su GitHub</a>
+          </div>
+          <p class="small">Gratuito e open source. Per Windows. Funziona con il tuo Claude Code, Codex o OpenCode.</p>
+          <div class="cue" aria-hidden="true">Scorri</div>
+        </article>
+
+        <article class="cap" id="how" data-i="1" data-tone="paper" data-grow="1">
+          <div class="tag"><span>01 · Legge</span></div>
+          <h2>Indicagli un progetto. <mark>Legge quello che c’è davvero.</mark></h2>
+          <p>Codice, un romanzo, un game design, un business plan, un corso: qualsiasi cartella, o un indirizzo GitHub. Capisce che tipo di progetto è e scrive un brief: per chi è, come è fatto, le parole che usa. Tu controlli il brief prima che succeda altro.</p>
+        </article>
+
+        <article class="cap" id="imagine" data-i="2" data-tone="blue" data-grow="1">
+          <div class="tag"><span>02 · Immagina</span></div>
+          <h2>Due sessioni. <mark>Direzioni che non avresti messo in lista.</mark></h2>
+          <p>Due sessioni indipendenti immaginano a partire dal tuo seme e dal tuo progetto, ognuna per conto suo: direzioni diverse, non la stessa idea detta due volte. Ogni idea parte da qualcosa che c’è già.</p>
+        </article>
+
+        <article class="cap" id="judge" data-i="3" data-tone="ink" data-grow="2">
+          <div class="tag"><span>03 · Giudica</span></div>
+          <h2>Ogni idea ha un punteggio. <mark>Tornano le tre migliori.</mark></h2>
+          <p>Una griglia di valutazione dà un punteggio a ogni candidata: si adatta, si può costruire, porta in un posto nuovo, resta fedele al seme? Tornano tre carte, ognuna con il motivo per cui ha vinto. Ci sono anche le idee scartate, con il perché.</p>
+        </article>
+
+        <article class="cap" id="design" data-i="4" data-tone="paper" data-grow="3">
+          <div class="tag"><span>04 · Progetta</span></div>
+          <h2>Scegli una carta. <mark>Diventa un design su misura.</mark></h2>
+          <p>Il design completo, con i nomi e le convenzioni del tuo progetto: cos’è, come funziona, cosa cambia e dove, a cosa fare attenzione. Ne vuoi un altro? Progetta la seconda carta nello stesso giro.</p>
+        </article>
+
+        <article class="cap" id="handoff" data-i="5" data-tone="blue" data-grow="3">
+          <div class="tag"><span>05 · Consegna</span></div>
+          <h2>Pronto per il passo dopo. <mark>Copia, incolla, costruisci.</mark></h2>
+          <p>Il software riceve un prompt pronto per Claude Code. Un gioco riceve un pacchetto per il playtest, un testo una traccia di revisione, un’attività un piano, una ricerca un protocollo. Ogni file è salvato anche nei tuoi Documenti, a un clic.</p>
+        </article>
+
+        <article class="cap" id="remember" data-i="6" data-tone="ink" data-grow="3">
+          <div class="tag"><span>06 · Ricorda</span></div>
+          <h2>Si ricorda. <mark>Ogni giro riparte da dove era rimasto l’ultimo.</mark></h2>
+          <p>Ogni progetto conserva la sua lettura, le sue idee e com’è andata a finire: costruite, iniziate o lasciate lì. Le vincitrici di prima sfidano le idee nuove, e le idee scartate tornano quando il motivo per cui avevano perso non vale più.</p>
+        </article>
+      </div>
+
+      <!-- The app's window: drawn in code (scripts/main.js fills the screens), not a picture. -->
+      <div class="window-col" aria-hidden="true">
+        <div class="seed-big" id="seedBig"></div>
+        <div class="appwin" id="appwin">
+          <div class="appwin-bar"><i></i><i></i><i></i><span id="appwinTitle">Idea Designer</span></div>
+          <div class="appwin-screen" id="screen"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="whoTitle">
+    <div class="wrap">
+      <p class="label">Per chi è</p>
+      <h2 id="whoTitle">Per chiunque abbia un progetto <mark>e un’intuizione su dove portarlo.</mark></h2>
+      <ul class="who">
+        <li><b>Sviluppatori</b><span>Una funzionalità adatta alla tua architettura, con un prompt per costruirla.</span></li>
+        <li><b>Game designer</b><span>Meccaniche adatte al tuo gioco, con un pacchetto per testarle.</span></li>
+        <li><b>Scrittori</b><span>Una revisione al servizio della tua storia, non un modello preconfezionato.</span></li>
+        <li><b>Founder</b><span>Un’idea per il tuo prodotto, trasformata in un piano.</span></li>
+        <li><b>Ricercatori e insegnanti</b><span>Uno studio o una lezione costruiti sul materiale che hai.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band why" aria-labelledby="whyTitle">
+    <div class="wrap">
+      <p class="label">Perché è diverso</p>
+      <h2 id="whyTitle">Non una chat vuota. <mark>Un designer che conosce il tuo progetto.</mark></h2>
+      <div class="why-grid">
+        <div><b>Conosce il tuo progetto</b><p>Le idee usano i tuoi nomi e seguono le tue abitudini, perché prima legge il tuo lavoro.</p></div>
+        <div><b>Non tocca mai il tuo lavoro</b><p>Ogni passo legge soltanto. I risultati vanno in una cartella a parte, nei Documenti.</p></div>
+        <div><b>La tua AI, nessun secondo abbonamento</b><p>Claude Code, Codex o OpenCode, con l’account che hai già.</p></div>
+        <div><b>Decidi tu</b><p>Controlli il brief, scegli la carta, ne progetti un’altra, fermi e riprendi.</p></div>
+        <div><b>La tua lingua</b><p>L’app in 18 lingue, i risultati tradotti in 35.</p></div>
+        <div><b>Impara il progetto</b><p>Quello che hai costruito e quello che hai lasciato perdere guidano il giro successivo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free and open source: what it is to use it, what it is to build on it, and (once main.js has a link for it)
+       the coffee line, which stays hidden until then. -->
+  <section class="outro" id="free" aria-labelledby="outroTitle">
+    <div class="wrap">
+      <p class="label">Gratuito e open source</p>
+      <h2 id="outroTitle">Tu pianti il seme. <mark>Idea Designer fa crescere il design.</mark></h2>
+      <div class="free-row">
+        <div class="free-card main">
+          <p class="label">Usalo</p>
+          <p class="free-big">Gratis</p>
+          <p>Tutto Idea Designer, senza niente da sbloccare. Installalo, indicagli un progetto e pianta un seme.</p>
+          <a class="btn primary" href="https://github.com/diofisk/idea-designer/releases/latest/download/Idea-Designer-Setup.exe" rel="noopener">Scarica per Windows</a>
+        </div>
+        <div class="free-card">
+          <p class="label">Costruiscici sopra</p>
+          <p class="free-big">Open source</p>
+          <p>Il codice e i prompt sono pubblici, con licenza GNU AGPL. Se ci costruisci sopra, anche la tua versione deve essere open source.</p>
+          <a class="btn ghost-btn" href="https://github.com/diofisk/idea-designer" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Codice su GitHub</a>
+        </div>
+      </div>
+      <p class="small center">Quello che progetti con Idea Designer è tuo. Paghi solo il tuo fornitore di AI per i giri. <a href="licence.html">Cosa prevede la licenza</a>.</p>
+      <div class="coffee" data-coffee hidden>
+        <p class="small center">Idea Designer è gratis, e il seme non chiede niente. Chi lo ha fatto va a caffè.</p>
+        <a class="btn ghost-btn" data-coffee-link><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c-.7.9-.7 1.8 0 2.7M12 3.5c-.7.9-.7 1.8 0 2.7"/></svg>Offrimi un caffè</a>
+      </div>
+      <ul class="facts">
+        <li>Windows</li>
+        <li>Gratuito e open source</li>
+        <li>La tua AI</li>
+        <li>18 lingue</li>
+        <li>Non tocca mai il tuo progetto</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap narrow">
+      <p class="label">Domande</p>
+      <h2 id="faqTitle">Prima di provarlo</h2>
+      <details><summary>Quale AI mi serve?</summary><p>Una tra Claude Code, Codex e OpenCode, con il tuo account. La procedura guidata installa quella che scegli e ti fa accedere. Consigliamo Claude Code.</p></details>
+      <details><summary>Non basta chiedere idee a Claude?</summary><p>Puoi farlo, e otterrai un elenco. Ecco cosa una chat non fa. Non legge prima tutto il tuo progetto lasciandoti controllare cosa ha capito. Non immagina in due sessioni separate, quindi la prima idea condiziona le altre. Non dà a ogni idea un punteggio con gli stessi criteri, né tiene quelle scartate con il motivo. Non progetta la vincitrice con i nomi del tuo progetto e non la consegna nella forma che serve al passo successivo. E dimentica. Idea Designer ricorda quali design hai poi realizzato, mette in gara le vincitrici di prima con le idee nuove e ripropone le idee messe da parte quando il motivo per cui avevano perso non vale più. Il modo più semplice per confrontare è provarlo: usalo su un progetto che conosci, con il seme che avresti scritto nella chat.</p></details>
+      <details><summary>Le idee restano su quello che ho chiesto?</summary><p>Sì. Ogni idea nasce dal tuo seme e da quello che c’è già nel progetto. I criteri di giudizio leggono prima che tipo di risposta chiede il tuo seme, qualcosa di nuovo e più grande o un miglioramento pratico, e pesano le idee di conseguenza. Di base un’idea può portare il seme in una direzione inattesa, se serve alle persone a cui il progetto si rivolge. Per tenere ogni idea alla lettera, attiva Fedeltà al seme nelle Impostazioni: ogni idea deve rispettare tutte le condizioni del seme e mantenere il carattere del progetto, e una che manca l’una o l’altra cosa non può vincere.</p></details>
+      <details><summary>E se non so cosa chiedere?</summary><p>Parti da un seme già pronto: il menu sotto la casella del seme ne ha 19, raggruppati per quello che vuoi, dai miglioramenti più utili a qualcosa che non funziona o a qualcosa di più grande. Vanno bene per ogni tipo di progetto, e puoi modificare il testo prima di partire.</p></details>
+      <details><summary>Posso usare una chiave API invece di un abbonamento?</summary><p>Sì, con ogni motore. Nelle Impostazioni puoi salvare una chiave Anthropic per Claude Code, una chiave OpenAI per Codex e le chiavi di qualsiasi fornitore di OpenCode, come OpenRouter, Google o Groq. Le chiavi restano cifrate sul tuo computer e vanno solo a quel motore.</p></details>
+      <details><summary>È davvero gratis?</summary><p>Sì. Idea Designer è gratuito e open source, senza niente da sbloccare. Il lavoro dell’AI lo fa il tuo strumento e conta sul tuo piano o sul tuo consumo API, come quando lo usi direttamente. Le Impostazioni mostrano cosa usa ogni passo.</p></details>
+      <details><summary>Posso modificarlo o costruirci sopra?</summary><p>Sì. Il codice è su GitHub con licenza GNU AGPL, versione 3 o successive. Puoi leggerlo, modificarlo e condividerlo. Se distribuisci la tua versione, o ne offri una modificata come servizio in rete, devi pubblicarne il codice con la stessa licenza. Quello che progetti con l’app resta tuo: la licenza riguarda l’app, non quello che produce. Leggi la <a href="licence.html">pagina della licenza</a>.</p></details>
+      <details><summary>Il mio progetto viene inviato a voi?</summary><p>No. Idea Designer legge il tuo progetto sul tuo computer e non ce lo invia mai: l’app non contatta nessun nostro server. Lo legge il tuo strumento di AI per fare il suo lavoro, secondo i suoi termini.</p></details>
+      <details><summary>Modificherà i miei file?</summary><p>Mai. Ogni passo legge soltanto il tuo progetto. Quello che produce un giro viene salvato in una cartella a parte, nei tuoi Documenti.</p></details>
+      <details><summary>Windows dice di aver protetto il PC. È sicuro?</summary><p>L’installer non è ancora firmato con un certificato a pagamento, quindi Windows avvisa come fa con ogni app nuova di uno sviluppatore piccolo. Clicca <strong>Ulteriori informazioni</strong>, poi <strong>Esegui comunque</strong>. Il codice da cui è costruito è pubblico su GitHub.</p></details>
+      <details><summary>Funziona con progetti che non sono codice?</summary><p>Sì. Riconosce romanzi, game design, business plan, ricerche e corsi, e la consegna si adatta: una traccia di revisione, un pacchetto per il playtest, un piano, un protocollo.</p></details>
+      <details><summary>Funziona offline?</summary><p>Il tuo strumento di AI ha bisogno di internet, quindi anche un giro. Idea Designer in sé non ha nessun server suo da raggiungere.</p></details>
+      <details><summary>Mac o Linux?</summary><p>Per ora solo Windows.</p></details>
+      <details><summary>Windows dice di aver protetto il PC. È sicuro?</summary><p>Sì. Windows mostra quel messaggio per le app che non ha ancora visto molte volte. Clicca Ulteriori informazioni, poi Esegui comunque. L’installazione arriva dalla pagina delle release del progetto su GitHub, dove puoi leggere anche il codice.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© 2026 Dionis Kolaj. Gratuito e open source, con licenza GNU AGPL.</p>
+    <nav><a href="licence.html">Licenza</a><a href="privacy.html">Privacy</a><a href="legal.html">Note legali</a><a href="contact.html">Contatti</a><a class="foot-gh" href="https://github.com/diofisk/idea-designer" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+    <p class="tm">Claude e Claude Code sono marchi di Anthropic; Codex, ChatGPT e OpenAI sono marchi di OpenAI. Idea Designer funziona con loro ma non è affiliato né approvato da loro.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+Idea Designer
+Copyright (C) 2026 Dionis Kolaj
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+The full text of the license is in the file LICENSE, and at
+<https://www.gnu.org/licenses/agpl-3.0.html>. The source code is at
+<https://github.com/diofisk/idea-designer>.
+
+The license covers the program and everything in this repository, the prompt
+files in prompts/ included. It does not cover what you make with the program:
+the briefs, cards, designs and handoffs a run writes for you are yours.
+
+Additional permission under GNU AGPL version 3 section 7
+
+Idea Designer runs its default engine through the Claude Agent SDK and the
+Claude Code program that comes with it (the npm packages
+@anthropic-ai/claude-agent-sdk and @anthropic-ai/claude-agent-sdk-win32-x64),
+which Anthropic PBC publishes under its own terms, not under a free software
+license. If you modify this program, or any covered work, by linking or
+combining it with those packages (or a modified version of them that Anthropic
+publishes), the licensors of this program grant you additional permission to
+convey the resulting work. The packages themselves stay under Anthropic's terms:
+<https://code.claude.com/docs/en/legal-and-compliance>.
+
+Other components
+
+The installed app also contains open-source components by other authors, each
+under its own license. They are listed, with their license texts, in
+THIRD-PARTY-NOTICES.txt beside the app (Settings, "Open-source licenses").
+Electron and Chromium come with their own notices in the installation folder.
+
+Names
+
+"Idea Designer" and its seed character are the author's. Claude and Claude Code
+are trademarks of Anthropic PBC; Codex is a product of OpenAI; OpenCode is a
+project of its own authors. Idea Designer is not affiliated with or endorsed by
+any of them.

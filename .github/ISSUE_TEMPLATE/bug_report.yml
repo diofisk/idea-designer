@@ -1,0 +1,70 @@
+name: 🐛 Bug report
+description: Something is broken or wrong in the app.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time! 🙏 Ideas and questions are welcome too, in [Discussions](https://github.com/diofisk/idea-designer/discussions).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What went wrong, and what you expected instead.
+      placeholder: The run stopped at Judge with "…", I expected three cards.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I make it happen?
+      description: The steps, as short as you can. A screenshot helps a lot.
+      placeholder: |
+        1. Open a project…
+        2. Plant the seed "…"
+        3. …
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: At the foot of Settings, e.g. "Idea Designer 0.1.0".
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine
+      options:
+        - Claude Code
+        - Codex
+        - OpenCode
+        - Not sure / not a run problem
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and effort (if it was a run)
+      placeholder: claude-opus-5-5, high
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installer or portable?
+      options:
+        - Installer (Idea-Designer-Setup.exe)
+        - Portable (Idea-Designer-Portable.exe)
+        - From source
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: |
+        The end of `%APPDATA%\Idea Designer\idea-designer.log` (paste it in the address bar of File Explorer to find it).
+        ⚠️ Read it before pasting: it can hold your project's folder path and file names. Remove anything you don't want public.
+      render: text
