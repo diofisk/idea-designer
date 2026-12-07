@@ -148,15 +148,15 @@ export function renderStage(): void {
       run.design ? designDoc(run) : run.verdict ? cardsHtml(run) : briefBox(run, true)
     }`;
   } else if (run.status === 'running' && step === 'explore') {
-    html = working('explore') + outcomesHtml(run) + liveDoc();
+    html = working('explore') + outcomesHtml(run, false) + liveDoc();
   } else if (run.status === 'running' && step === 'focus') {
-    html = working('focus') + reusedBriefBanner(run) + outcomesHtml(run) + briefBox(run, false);
+    html = working('focus') + reusedBriefBanner(run) + outcomesHtml(run, false) + briefBox(run, false);
   } else if (run.status === 'done' && run.readingOnly) {
     html = readingDoneHtml(run);
   } else if (run.status === 'running' && step === 'translate_brief') {
-    html = working('translate_brief') + outcomesHtml(run) + (state.live ? liveBox(true) : briefBox(run, true));
+    html = working('translate_brief') + outcomesHtml(run, false) + (state.live ? liveBox(true) : briefBox(run, true));
   } else if (run.status === 'running' && (step === 'diverge' || step === 'judge' || step === 'translate_cards')) {
-    html = working(step) + outcomesHtml(run) + briefBox(run, true);
+    html = working(step) + outcomesHtml(run, false) + briefBox(run, false);
   } else if (run.status === 'awaiting_brief') {
     html = briefCheckHtml(run);
   } else if (run.status === 'awaiting_choice') {

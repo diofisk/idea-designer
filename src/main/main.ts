@@ -1035,6 +1035,9 @@ async function start(): Promise<void> {
         for (const text of lines) send({ type: 'activity', runId: openId, step: 'judge', kind: 'tool', text });
         await win!.webContents.executeJavaScript("document.getElementById('btn-activity').click()");
       }
+      // --demo-seed shows the seed toy under the opened run with the seed in mid-air, which otherwise appears only
+      // while a step is at work and paid for.
+      if (flag('demo-seed') && openId) await win!.webContents.executeJavaScript('window.ideaSelfCheck?.demoSeed()');
       // --open-folds opens the "set aside" folds on the stage, which are closed until the person asks.
       if (flag('open-folds')) await win!.webContents.executeJavaScript("document.querySelectorAll('#stage details.rejected').forEach((d) => { d.open = true; })");
       await new Promise((r) => setTimeout(r, 1200));

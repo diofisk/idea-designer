@@ -14,7 +14,7 @@ export type Mood = 'idle' | 'working' | 'wilted';
 const LEAF = 'M0 0 C0 -6 5 -9 11 -9 C11 -3 7 0 0 0 Z';
 
 /** The faces the seed pulls when the person plays with it (`seedPlay.ts`); everywhere else it wears its plain face. */
-export type Face = 'happy' | 'wow' | 'tongue' | 'wink' | 'dizzy' | 'love' | 'sleepy' | 'grin';
+export type Face = 'happy' | 'wow' | 'tongue' | 'wink' | 'dizzy' | 'love' | 'sleepy' | 'grin' | 'charge' | 'bonk' | 'cool';
 
 const EYES = '<circle class="b-eye" cx="19" cy="33.5" r="2.1" /><circle class="b-eye" cx="29" cy="33.5" r="2.1" />';
 const SMILE = '<path class="b-shut" d="M20.5 38.5 q3.5 2.6 7 0" />';
@@ -28,6 +28,12 @@ const FACES: Record<Face, string> = {
   love: `${HEART(19)}${HEART(29)}${SMILE}`,
   sleepy: '<path class="b-shut" d="M17 33 q2 1.6 4 0 M27 33 q2 1.6 4 0" /><circle class="b-eye" cx="24" cy="39.5" r="1.2" />',
   grin: `${EYES}<path class="b-eye" d="M19.5 37.6 h9 a4.5 4.5 0 0 1 -9 0 z" />`,
+  // Charging a jump: brows down, mouth set.
+  charge: `<path class="b-shut" d="M16.2 29.8 l4.8 2 M31.8 29.8 l-4.8 2" />${EYES}<path class="b-shut" d="M21 39.2 h6" />`,
+  // Hit a wall: > < and a small o.
+  bonk: '<path class="b-shut" d="M17.5 31.5 l3 2 l-3 2 M30.5 31.5 l-3 2 l3 2" /><ellipse class="b-eye" cx="24" cy="39.6" rx="1.4" ry="1.7" />',
+  // Thrown very hard: sunglasses and a smirk.
+  cool: '<path class="b-eye" d="M15.4 30.8 h17.2 v1.4 h-17.2 z M15.7 32 h6.6 a3.3 3.3 0 0 1 -6.6 0 z M25.7 32 h6.6 a3.3 3.3 0 0 1 -6.6 0 z" /><path class="b-shut" d="M21 39 q3.2 1.4 6 -0.6" />',
 };
 
 export function buddy(growth: Growth, mood: Mood = 'idle', size = 28, face?: Face): string {

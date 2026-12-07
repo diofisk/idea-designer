@@ -18,10 +18,9 @@ const candidate = {
     mechanism: str,
     leans_on: { type: 'array', items: str },
     delight_moment: str,
-    why_it_fits: str,
     risk: str,
   },
-  required: ['id', 'title', 'surface', 'use', 'payoff', 'mechanism', 'leans_on', 'delight_moment', 'why_it_fits', 'risk'],
+  required: ['id', 'title', 'surface', 'use', 'payoff', 'mechanism', 'leans_on', 'delight_moment', 'risk'],
   additionalProperties: false,
 };
 
@@ -68,21 +67,17 @@ function closed(properties: Record<string, object>) {
 }
 
 /**
- * The judge's verdict. A run that holds ideas to the seed (`holdToSeed`) also scores `seed` and `character`, and lists
- * the seed's conditions and the work's pillars it checked them against. A run whose pool holds ideas brought back
- * from earlier set-aside lists (`returning`) also gets `now_true` on each winner.
+ * The judge's verdict. A winner carries only what the judge adds (its title, which it may rewrite, the scores, the
+ * verdict, what must be gotten right); the rest of the card is the candidate's, joined in by the pipeline. A run that
+ * holds ideas to the seed (`holdToSeed`) also scores `seed` and `character`, and lists the seed's conditions and the
+ * work's pillars it checked them against. A run whose pool holds ideas brought back from earlier set-aside lists
+ * (`returning`) also gets `now_true` on each winner.
  */
 export function verdictSchema(hold = false, returning = false) {
   const scoreKeys = hold ? [...SCORES, ...HOLD_SCORES] : SCORES;
   const winner = closed({
     id: str,
     title: str,
-    surface: str,
-    use: str,
-    payoff: str,
-    mechanism: str,
-    leans_on: strings,
-    delight_moment: str,
     scores: closed(Object.fromEntries(scoreKeys.map((k) => [k, score]))),
     verdict: str,
     must_get_right: str,

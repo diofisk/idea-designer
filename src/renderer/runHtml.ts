@@ -82,9 +82,10 @@ export function reusedBriefBanner(run: RunRecord): string {
 
 /**
  * What came of the designs earlier runs made for this project, checked against its history when this run started
- * (src/main/outcomes.ts). Shown while the brief is read and the ideas are imagined, since those steps read it too.
+ * (src/main/outcomes.ts). Shown while the brief is read and the ideas are imagined, since those steps read it too;
+ * open on the brief check, closed on the screens where a step is at work.
  */
-export function outcomesHtml(run: RunRecord): string {
+export function outcomesHtml(run: RunRecord, open = true): string {
   const list = run.earlierOutcomes;
   if (!list?.length) return '';
   const rows = list
@@ -98,7 +99,7 @@ export function outcomesHtml(run: RunRecord): string {
     })
     .join('');
   const older = run.earlierOutcomesOlder ? `<p class="hint">${esc(tn('outcomes.older', run.earlierOutcomesOlder))}</p>` : '';
-  return `<details class="brief-box outcomes" open><summary>${esc(t('outcomes.title'))}</summary><div class="doc small"><p class="hint">${esc(t('outcomes.hint'))}</p><ul>${rows}</ul>${older}</div></details>`;
+  return `<details class="brief-box outcomes"${open ? ' open' : ''}><summary>${esc(t('outcomes.title'))}</summary><div class="doc small"><p class="hint">${esc(t('outcomes.hint'))}</p><ul>${rows}</ul>${older}</div></details>`;
 }
 
 /**
@@ -119,18 +120,46 @@ const BRIEF_ESSENTIAL = /^(kind|identity)$/i;
 /** Sections written for the later steps more than for the reader. */
 const BRIEF_FOR_STEPS = /^(stack and shape|conventions and taste|vocabulary|hooks for new ideas)$/i;
 
-function splitBrief(text: string): { title: string; body: string }[] {
-  return text
-    .split(/^## +/m)
-    .slice(1)
-    .map((c) => {
+/** A markdown document cut at its `## ` headings: what comes before the first one, then each section. */
+function splitSections(text: string): { head: string; parts: { title: string; body: string }[] } {
+  const [head, ...rest] = text.split(/^## +/m);
+  return {
+    head: head.trim(),
+    parts: rest.map((c) => {
       const nl = c.indexOf('\n');
       return nl === -1 ? { title: c.trim(), body: '' } : { title: c.slice(0, nl).trim(), body: c.slice(nl + 1).trim() };
-    });
+    }),
+  };
 }
 
 /** The section the focus pass wrote for this run's seed, after the reading of the whole project. */
 const BRIEF_SEED = /^relevant to the seed$/i;
+
+/**
+ * A long markdown document (a brief, a design) as sections that open and close, each closed one a row with its first
+ * words. `open` and `tag` go by the English heading, since a translation has translated headings: its sections are
+ * told apart by their place in the English original, and when the counts differ only the first two open. Under three
+ * sections there is nothing to fold, so it is one page.
+ */
+function sectionsHtml(
+  englishText: string,
+  text: string,
+  opts: { hint: string; open: (english: string, i: number) => boolean; tag?: (english: string) => string },
+): string {
+  const { head, parts } = splitSections(text);
+  if (parts.length < 3) return `<div class="doc">${md(text)}</div>`;
+  const english = splitSections(englishText).parts;
+  const same = english.length === parts.length;
+  const rows = parts
+    .map((p, i) => {
+      const open = same ? opts.open(english[i].title, i) : i < 2;
+      const tag = same ? (opts.tag?.(english[i].title) ?? '') : '';
+      const preview = p.body.replace(/[#*_`>[\]]/g, '').replace(/\s+/g, ' ').trim().slice(0, 160);
+      return `<details class="brief-sec"${open ? ' open' : ''}><summary><span class="t">${esc(p.title)}</span><span class="p">${esc(preview)}</span>${tag ? `<span class="tag">${esc(tag)}</span>` : ''}</summary><div class="doc small">${md(p.body)}</div></details>`;
+    })
+    .join('');
+  return `${head ? `<div class="doc sec-head">${md(head)}</div>` : ''}<div class="brief-secs"><div class="brief-tools"><span class="hint">${esc(opts.hint)}</span><button type="button" class="link brief-all">${esc(t('brief.openAll'))}</button></div>${rows}</div>`;
+}
 
 export function briefSectionsHtml(run: RunRecord): string {
   // The reading, then the section about this seed (in English when its translation is missing).
@@ -138,22 +167,20 @@ export function briefSectionsHtml(run: RunRecord): string {
   const join = (a: string, b: string) => [a.trim(), b.trim()].filter(Boolean).join('\n\n');
   const englishText = join(run.brief ?? '', focus);
   const text = translating(run) && run.briefTranslated ? join(run.briefTranslated, run.seedFocusTranslated ?? focus) : englishText;
-  const parts = splitBrief(text);
-  // A brief the person rewrote freely may have no sections to speak of: then it is one page, as before.
-  if (parts.length < 3) return `<div class="doc">${md(text)}</div>`;
-  // A translation has translated headings; its sections are told apart by their place in the English original.
-  const english = splitBrief(englishText);
-  const same = english.length === parts.length;
-  const rows = parts
-    .map((p, i) => {
-      const name = same ? english[i].title : p.title;
-      const essential = same ? BRIEF_ESSENTIAL.test(name) : i < 2;
-      const tag = same && BRIEF_SEED.test(name) && focus ? t('brief.forSeed') : same && BRIEF_FOR_STEPS.test(name) ? t('brief.forSteps') : '';
-      const preview = p.body.replace(/[#*_`>[\]]/g, '').replace(/\s+/g, ' ').trim().slice(0, 160);
-      return `<details class="brief-sec"${essential ? ' open' : ''}><summary><span class="t">${esc(p.title)}</span><span class="p">${esc(preview)}</span>${tag ? `<span class="tag">${esc(tag)}</span>` : ''}</summary><div class="doc small">${md(p.body)}</div></details>`;
-    })
-    .join('');
-  return `<div class="brief-secs"><div class="brief-tools"><span class="hint">${esc(t('brief.toolsHint'))}</span><button type="button" class="link brief-all">${esc(t('brief.openAll'))}</button></div>${rows}</div>`;
+  return sectionsHtml(englishText, text, {
+    hint: t('brief.toolsHint'),
+    open: (name) => BRIEF_ESSENTIAL.test(name),
+    tag: (name) => (BRIEF_SEED.test(name) && focus ? t('brief.forSeed') : BRIEF_FOR_STEPS.test(name) ? t('brief.forSteps') : ''),
+  });
+}
+
+/**
+ * A design as sections (2026-12-07, the author found the finished design a wall of text): the pitch and the moment,
+ * what the idea is, open; how it is built, one click away. `shownText` is what the person reads, the translation or
+ * the English.
+ */
+export function designSectionsHtml(englishText: string, shownText: string): string {
+  return sectionsHtml(englishText, shownText, { hint: t('design.toolsHint'), open: (_name, i) => i < 2 });
 }
 
 export function briefBox(run: RunRecord, open = false): string {

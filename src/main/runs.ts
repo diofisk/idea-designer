@@ -313,7 +313,6 @@ export async function findPriorWinners(dir: string, project: ProjectInfo, idea: 
         mechanism: w.mechanism,
         leans_on: Array.isArray(w.leans_on) ? w.leans_on : [],
         delight_moment: w.delight_moment,
-        why_it_fits: w.why_it_fits ?? '',
         risk: w.risk ?? '',
         sample: 0,
         priorRun: run.id,

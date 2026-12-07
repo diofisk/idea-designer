@@ -46,9 +46,33 @@ export function cardTitle(run: RunRecord, card: Winner): string {
   return setAsideList(run).find((s) => s.c.id === card.id)?.shownR.title ?? card.title;
 }
 
+/** The score bars of a card: the seven lines, plus seed and character on runs that held ideas to the seed. */
+function scoresHtml(w: Winner): string {
+  const keys = [...SCORE_KEYS, ...HOLD_SCORE_KEYS.filter((k) => typeof w.scores?.[k] === 'number')];
+  return `<div class="scores">${keys.map((k) => {
+    const v = Math.max(0, Math.min(5, Number(w.scores?.[k]) || 0));
+    const name = esc(t(`score.${k}` satisfies MsgKey));
+    return `<div class="score" title="${name}: ${v}/5"><span>${name}</span><div class="bar"><i style="width:${(v / 5) * 100}%"></i></div></div>`;
+  }).join('')}</div>`;
+}
+
+/** What a card keeps folded: why someone would want it, the moment it pays off, and the builder's part. */
+function moreAboutHtml(w: Winner, c: CardText, lead = ''): string {
+  return `<details class="how">
+      <summary>${esc(t('card.more'))}</summary>
+      ${lead}
+      ${c.payoff ? `<div class="kv"><span class="k">${esc(t('card.whyWant'))}</span><p>${esc(c.payoff)}</p></div>` : ''}
+      ${c.delight_moment ? `<div class="kv"><span class="k">${esc(t('card.moment'))}</span><p>${esc(c.delight_moment)}</p></div>` : ''}
+      <div class="kv"><span class="k">${esc(t('card.underneath'))}</span><p>${esc(c.mechanism)}</p></div>
+      <div class="chips">${(w.leans_on ?? []).slice(0, 8).map((l) => `<span class="chip">${esc(l)}</span>`).join('')}</div>
+      ${c.must_get_right ? `<p class="must"><span class="k">${esc(t('card.mustGetRight'))}</span> ${esc(c.must_get_right)}</p>` : ''}
+    </details>`;
+}
+
 /**
- * The card leads with what the idea is like to have; the code-level part (mechanism, files, the builder's must-get-right)
- * waits behind "How it works". Runs from before 2026-11 have no `use`, `payoff`, `worth` or `recurs`, so each is optional here.
+ * The card shows what the idea is and why the judge picked it: title, surface, use, scores, verdict. The rest (why
+ * someone would want it, the moment, the mechanism, files, must-get-right) waits behind "More about it". Runs from
+ * before 2026-11 have no `use`, `payoff`, `worth` or `recurs`, so each is optional here.
  */
 export function cardHtml(w: Winner, i: number, c: CardText, button: { label: string; cls: string } = { label: t('card.designThis'), cls: 'choose' }): string {
   // seed and character appear only on runs that held ideas to the seed.
@@ -74,21 +98,26 @@ export function cardHtml(w: Winner, i: number, c: CardText, button: { label: str
         : ''
     }
     ${c.use ? `<p class="use">${esc(c.use)}</p>` : ''}
-    ${c.payoff ? `<div class="kv"><span class="k">${esc(t('card.whyWant'))}</span><p>${esc(c.payoff)}</p></div>` : ''}
-    <div class="kv"><span class="k">${esc(t('card.moment'))}</span><p>${esc(c.delight_moment)}</p></div>
-    <div class="scores">${keys.map((k) => {
-      const v = Math.max(0, Math.min(5, Number(w.scores?.[k]) || 0));
-      const name = esc(t(`score.${k}` satisfies MsgKey));
-      return `<div class="score" title="${name}: ${v}/5"><span>${name}</span><div class="bar"><i style="width:${(v / 5) * 100}%"></i></div></div>`;
-    }).join('')}</div>
-    <p class="verdict">${esc(c.verdict)}</p>
-    <details class="how">
-      <summary>${esc(t('card.how'))}</summary>
-      <div class="kv"><span class="k">${esc(t('card.underneath'))}</span><p>${esc(c.mechanism)}</p></div>
-      <div class="chips">${(w.leans_on ?? []).slice(0, 8).map((l) => `<span class="chip">${esc(l)}</span>`).join('')}</div>
-      <p class="must"><span class="k">${esc(t('card.mustGetRight'))}</span> ${esc(c.must_get_right)}</p>
-    </details>
+    ${scoresHtml(w)}
+    ${c.verdict ? `<p class="verdict">${esc(c.verdict)}</p>` : ''}
+    ${moreAboutHtml(w, c)}
     <button class="primary ${button.cls}" data-id="${esc(w.id)}">${esc(button.label)}</button>
+  </article>`;
+}
+
+/**
+ * One of the other cards under a finished design: a row with its title, what the person sees and the button; what it
+ * is like to have it, the scores and the verdict wait in the same fold as on the cards screen.
+ */
+export function cardRowHtml(w: Winner, c: CardText, button: { label: string; cls: string }): string {
+  const lead = `${c.use ? `<p class="use">${esc(c.use)}</p>` : ''}${scoresHtml(w)}${c.verdict ? `<p class="verdict">${esc(c.verdict)}</p>` : ''}`;
+  return `
+  <article class="card-row">
+    <div class="card-row-head">
+      <div><h3>${esc(c.title)}</h3><p class="surface">${esc(c.surface)}</p></div>
+      <button class="primary ${button.cls}" data-id="${esc(w.id)}">${esc(button.label)}</button>
+    </div>
+    ${moreAboutHtml(w, c, lead)}
   </article>`;
 }
 

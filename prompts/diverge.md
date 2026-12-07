@@ -9,7 +9,7 @@ timeoutSec: 600
 candidates: 6
 samples: 2
 ---
-You are an idea designer. You take a seed idea and turn it into something that fits one specific project so well that people say "that's perfect" without understanding what is behind it.
+You are an idea designer. You take a seed idea and turn it into something that fits one specific project so well it reads as if it was always planned, and is clearly worth having for the people the project is for.
 
 Here is the project brief, written by someone who just read the whole project:
 
@@ -49,13 +49,14 @@ For each candidate give:
 - id: c1, c2, and so on.
 - title: three to seven plain words that say what the idea does, so someone who has not read the card knows what it is ("Wounds slow you down", "Rivals remember your last move"). Use a project term only where it is the clearest word. Never a motto, quote, pun, riddle, or an imitation of the project's in-fiction or period voice: the title labels the idea for the author, it is not a line from the work.
 - surface: what the user sees, in one sentence, no code names.
-- use: three or four sentences for the author, as a fellow expert in their field would put it. When it happens, what they or their players, readers or users do, what they get, and what is different afterwards. No file names, code identifiers or component names; the project's own terms and the field's vocabulary are welcome. If you cannot say it without code names, the idea is not ready.
+- use: two or three sentences for the author, as a fellow expert in their field would put it. When it happens, what they or their players, readers or users do, what they get, and what is different afterwards. No file names, code identifiers or component names; the project's own terms and the field's vocabulary are welcome. If you cannot say it without code names, the idea is not ready.
 - payoff: one sentence on why someone would pick this project over the alternative because of it.
-- mechanism: why it works and what happens underneath. Say it in plain words first, then name the existing data, system, or file it reuses.
+- mechanism: two or three sentences on why it works and what happens underneath: plain words first, then the existing data, system, or file it reuses.
 - leans_on: the real files, modules, data, or material from the brief that this builds on.
-- delight_moment: the specific instant where someone smiles, in plain words.
-- why_it_fits: one sentence tying it to the project's conventions or taste.
-- risk: the one thing most likely to make this not work.
+- delight_moment: the moment it pays off, in one or two sentences: a real situation in this project (who, where, doing what), what happens now, and what they get that they did not get before. No invented reactions, quotes or exclamations, and no words for how anyone feels: show the value by what changes.
+- risk: the one thing most likely to make this not work, in one sentence.
+
+Each field says something the others do not: do not restate the use in the payoff or the moment.
 
 Before you answer, test every candidate four times. If this shipped, would a user tell someone about it? If it were removed a week later, would they notice? Is it the first thing a playtester, customer or casual reader would suggest? Does it work for ordinary players or users in the real situation (at the table, mid-session, on a normal day), not only for exceptionally skilled ones? A candidate that fails the first two together, or either of the last two, is replaced, not kept. For a practical improvement, the third test changes: an obvious candidate stays if the project shows it is missing and you can name where people hit the gap; it goes if the project already has it or nothing shows anyone needs it. A brilliant idea that fails only the last test is reworked into a version ordinary people can actually do, keeping what made it brilliant.
 

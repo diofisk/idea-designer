@@ -3,9 +3,9 @@
 
 import type { BackendId, HandoffKind, MoreDesign, RunRecord, Winner } from '../main/types';
 import { cardFor, CODING_AGENT } from '../main/types';
-import { cardText, setAsideList, setAsideItem, cardTitle, cardHtml } from './cardsHtml';
+import { cardText, setAsideList, setAsideItem, cardTitle, cardRowHtml } from './cardsHtml';
 import { t, tn, listOr, type MsgKey } from './i18n';
-import { working, shown, langToggle, englishWhileWriting, liveBox } from './runHtml';
+import { working, shown, langToggle, englishWhileWriting, liveBox, designSectionsHtml } from './runHtml';
 import { state } from './state';
 import { esc, folderIcon, md } from './ui';
 
@@ -38,7 +38,7 @@ export function designWithHandoff(run: RunRecord): string {
 }
 
 function designDocOf(run: RunRecord, v: DesignView): string {
-  return `${langToggle(run, Boolean(v.designTranslated))}<div class="doc">${md(shown(run, v.design, v.designTranslated))}</div>`;
+  return `${langToggle(run, Boolean(v.designTranslated))}<div class="design-doc">${designSectionsHtml(v.design ?? '', shown(run, v.design, v.designTranslated))}</div>`;
 }
 
 /**
@@ -82,7 +82,7 @@ export function moreHtml(run: RunRecord): string {
       const item = s ? setAsideItem(s.shownR, s.c, `<button class="ghost anyway design-too" data-id="${esc(w.id)}">${esc(button.label)}</button>`) : '';
       return `<div class="more-card">${missing ? `<p class="hint">${esc(missing)}</p>` : ''}<ul class="set-aside-one">${item}</ul></div>`;
     }
-    return `<div class="more-card">${missing ? `<p class="hint">${esc(missing)}</p>` : ''}${cardHtml(w, winners.indexOf(w), cardText(run, w), button)}</div>`;
+    return `<div class="more-card">${missing ? `<p class="hint">${esc(missing)}</p>` : ''}${cardRowHtml(w, cardText(run, w), button)}</div>`;
   });
   const fold = waiting.length
     ? `<details class="rejected"><summary>${esc(tn('cards.setAside', waiting.length))}</summary><p class="hint">${esc(t('more.anywayHint'))}</p><ul>${waiting
@@ -109,24 +109,18 @@ export function handoffHtml(run: RunRecord, d: DesignView): string {
   const kind: HandoffKind = d.handoffKind ?? 'code';
   const card = esc(d.cardId ?? '');
   const agent = agentVars(run.backend);
-  // The line under the handoff: what it holds and how to use it, what Save writes, and what else can be designed here.
-  const asides = setAsideList(run).some((s) => s.c.id !== run.chosenId);
-  const tail = d.cardId
-    ? ''
-    : (run.verdict?.winners ?? []).some((w) => w.id !== run.chosenId)
-      ? t(asides ? 'handoff.othersBelowAside' : 'handoff.othersBelow')
-      : asides
-        ? t('handoff.asideBelow')
-        : '';
+  // The line under the handoff: how to use it, that other coding agents take it too, and why it stays in English.
+  // What Open documents writes is on the button's hover, and the other cards have their own heading below.
   const under = [
     t(`handoff.${kind}.howHtml` satisfies MsgKey, { command: esc(agent.command) }),
     kind === 'code' ? esc(t('handoff.anyAgent')) : '',
     kind === 'code' && d.designTranslated ? esc(t('handoff.stayEnglish')) : '',
-    esc(t('docs.hint')),
-    esc(tail),
   ]
     .filter(Boolean)
     .join(' ');
+  // Folded under its buttons, showing its first lines: it is there to be copied more than read on screen.
+  const peek = d.handoff.replace(/^\s+/, '').split('\n').slice(0, 4).join('\n').slice(0, 320);
+  const body = kind === 'code' ? `<pre class="prompt">${esc(d.handoff)}</pre>` : `<div class="doc packet">${md(d.handoff)}</div>`;
   const matched = d.handoffLabel ? t('handoff.matchedHtml', { label: esc(d.handoffLabel) }) : kind === 'code' ? '' : esc(t('handoff.chosenByYou'));
   const others = HANDOFF_KINDS.filter((k) => k !== kind);
   // The kind switch rewrites the first design's handoff only.
@@ -145,7 +139,7 @@ export function handoffHtml(run: RunRecord, d: DesignView): string {
     </div>
     ${switchLine}
     ${d.handoffNote ? `<p class="handoff-note"><span class="k">${esc(t('handoff.noteFromWriter'))}</span> ${esc(d.handoffNote)}</p>` : ''}
-    ${kind === 'code' ? `<pre class="prompt">${esc(d.handoff)}</pre>` : `<div class="doc packet">${md(d.handoff)}</div>`}
+    <details class="handoff-body"><summary><span class="handoff-peek">${esc(peek)}…</span><span class="handoff-toggle"><span class="show">${esc(t('handoff.showAll'))}</span><span class="hide">${esc(t('handoff.fold'))}</span></span></summary>${body}</details>
     <p class="hint">${under}</p>
     ${
       d.savedPaths?.length

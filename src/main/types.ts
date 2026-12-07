@@ -201,12 +201,35 @@ export const needsTranslation = (l: Language | undefined): l is Exclude<Language
  */
 export function setAsideCandidate(run: RunRecord, r: Rejected): Candidate | undefined {
   const winners = new Set((run.verdict?.winners ?? []).map((w) => w.id));
-  const ids = [r.id.trim(), ...(r.id.match(/c\d+/g) ?? [])];
-  for (const id of ids) {
-    const c = run.candidates?.find((x) => x.id === id);
-    if (c && !winners.has(c.id)) return c;
+  return candidatesNamed(run.candidates, r.id).find((c) => !winners.has(c.id));
+}
+
+/** The candidates a judge's id names, in order: the id exactly, then each cN in a merged-twins id ("c3, c9"). */
+export function candidatesNamed(candidates: Candidate[] | undefined, id: string): Candidate[] {
+  const out: Candidate[] = [];
+  for (const one of [id.trim(), ...(id.match(/c\d+/g) ?? [])]) {
+    const c = candidates?.find((x) => x.id === one);
+    if (c && !out.includes(c)) out.push(c);
   }
-  return undefined;
+  return out;
+}
+
+/**
+ * The chosen card as expand reads it: the idea and what the builder must get right, without the judging (scores,
+ * verdict) or the run's bookkeeping (ids, sessions, earlier runs), which the design has no use for.
+ */
+export function chosenForExpand(w: Winner): Record<string, unknown> {
+  return {
+    title: w.title,
+    surface: w.surface,
+    use: w.use ?? '',
+    payoff: w.payoff ?? '',
+    mechanism: w.mechanism,
+    leans_on: w.leans_on ?? [],
+    delight_moment: w.delight_moment,
+    risk: w.risk ?? '',
+    must_get_right: w.must_get_right,
+  };
 }
 
 /**
@@ -289,7 +312,8 @@ export type Candidate = {
   mechanism: string;
   leans_on: string[];
   delight_moment: string;
-  why_it_fits: string;
+  /** Diverge wrote it until 2026-12-07; nothing read it, so it is gone from new runs. */
+  why_it_fits?: string;
   risk: string;
   /**
    * Which independent diverge session produced it (1-based), when diverge ran more than once. 0 means it came from an

@@ -426,8 +426,8 @@ This app designed these for this project before, in earlier runs with any seed. 
 ${lines.join('\n')}
 
 - Never pitch a Built design again as if it were new.
-- Probably built is a guess from which files changed, and other work touches the same files. Check it against the brief: if the brief shows the idea in the project, treat it as Built; if it does not, the idea may be pitched, and the candidate says in why_it_fits that the history suggests it may already exist.
-- A Started design may seed a candidate that finishes it; that candidate says so in why_it_fits ("Finishes ...").
+- Probably built is a guess from which files changed, and other work touches the same files. Check it against the brief: if the brief shows the idea in the project, treat it as Built; if it does not, the idea may be pitched, and the candidate says in its use that the history suggests it may already exist.
+- A Started design may seed a candidate that finishes it; that candidate says so in its use ("Finishes ...").
 - Extending a Built design is allowed; the candidate says which design it extends.
 - Not touched is neither approval nor rejection: the author may simply not have got to it.
 </earlier_outcomes>

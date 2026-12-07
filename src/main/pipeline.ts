@@ -13,7 +13,7 @@ import { CANDIDATES_SCHEMA, cardsTranslationSchema, verdictSchema } from './sche
 import { buildSnapshot, type Snapshot } from './snapshot';
 import { addStats, NO_SPEND } from './stats';
 import type { BackendId, Candidate, HandoffKind, RunEvent, RunRecord, RunStatus, StepId, StepStats, TunedStep, Verdict, VerdictText, Winner } from './types';
-import { cardFor, CODING_AGENT, EFFORTS, isTunedStep, needsFocus, needsTranslation, promptLanguage, resumePoint, SEED_SECTION } from './types';
+import { candidatesNamed, cardFor, chosenForExpand, CODING_AGENT, EFFORTS, isTunedStep, needsFocus, needsTranslation, promptLanguage, resumePoint, SEED_SECTION } from './types';
 
 export type PipelineDeps = {
   /** The prompt files: built into the app, a folder for the CLI (prompts.ts). */
@@ -239,14 +239,12 @@ export class Pipeline {
       if (!verdict || !Array.isArray(verdict.winners) || verdict.winners.length === 0) {
         throw new Error('The judge step returned no winners.');
       }
-      const byId = new Map(this.run.candidates!.map((c) => [c.id, c]));
+      // The judge writes only what it adds; the card's text is the candidate's (the first one a merged-twins id names).
       verdict.winners = verdict.winners.slice(0, 3).map((w) => {
-        const base = byId.get(w.id);
-        return {
-          ...(base ?? {}),
-          ...w,
-          leans_on: Array.isArray(w.leans_on) && w.leans_on.length ? w.leans_on.map(String) : (base?.leans_on ?? []),
-        } as Winner;
+        const base = candidatesNamed(this.run.candidates, w.id)[0];
+        const merged = { ...(base ?? {}), ...w } as Winner;
+        merged.leans_on = Array.isArray(merged.leans_on) ? merged.leans_on.map(String) : [];
+        return merged;
       });
       // now_true belongs to an idea that came back (the merge above carries its `setAside` over from the candidate);
       // on a returning winner it stays even when empty, so the card can say the judge gave no evidence.
@@ -372,11 +370,12 @@ export class Pipeline {
         const expand = await this.runStep('expand', {
           ...this.vars(),
           documents_block: await this.documents('expand'),
-          chosen: JSON.stringify(winner, null, 2),
+          chosen: JSON.stringify(chosenForExpand(winner), null, 2),
           title: winner.title,
-          // render() leaves unknown placeholders in place, so both blocks are always passed; the first design has no earlier ones.
+          // render() leaves unknown placeholders in place, so every block is always passed; the first design has no earlier ones.
           earlier_designs_block: '',
           set_aside_block: this.setAsideBlock(winner),
+          held_block: this.heldBlock(),
         });
         this.run.design = stripFences(expand.text.trim());
         if (!this.run.design) throw new Error('The expand step produced an empty design.');
@@ -541,10 +540,11 @@ export class Pipeline {
           {
             ...this.vars(),
             documents_block: await this.documents('expand'),
-            chosen: JSON.stringify(winner, null, 2),
+            chosen: JSON.stringify(chosenForExpand(winner), null, 2),
             title: winner.title,
             earlier_designs_block: this.earlierDesignsBlock(cardId),
             set_aside_block: this.setAsideBlock(winner),
+            held_block: this.heldBlock(),
           },
           undefined,
           extra,
@@ -610,6 +610,26 @@ export class Pipeline {
       'The person chose to design it anyway. That choice stands: do not argue with it or steer back to the other cards.',
       'The section "## Risks and how to dodge them" opens with that objection quoted in bold, and answers it concretely: what in this design deals with it, or what was changed so it no longer applies.',
       '</set_aside>',
+      '',
+    ].join('\n');
+  }
+
+  /**
+   * On a run that held ideas to the seed: the seed's conditions and the work's pillars the judge checked the cards
+   * against, so the design keeps them too. Empty otherwise.
+   */
+  private heldBlock(): string {
+    const conditions = this.run.verdict?.seed_conditions ?? [];
+    const pillars = this.run.verdict?.pillars ?? [];
+    if (!conditions.length && !pillars.length) return '';
+    const list = (items: string[]) => items.map((x) => `- ${x}`).join('\n');
+    return [
+      '',
+      '<held_to>',
+      'The cards were held to these, and the design keeps every one of them.',
+      ...(conditions.length ? ['What the seed asks for:', list(conditions)] : []),
+      ...(pillars.length ? ["The work's pillars:", list(pillars)] : []),
+      '</held_to>',
       '',
     ].join('\n');
   }

@@ -1,7 +1,7 @@
 // © 2026 Dionis Kolaj. Free software under the GNU AGPL, version 3 or later; see LICENSE.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cardFor, resumePoint, setAsideCandidate } from '../src/main/types';
+import { candidatesNamed, cardFor, chosenForExpand, resumePoint, setAsideCandidate } from '../src/main/types';
 import type { Candidate, Winner } from '../src/main/types';
 import { runRecord } from './helpers';
 
@@ -75,4 +75,19 @@ test('resumePoint walks the steps after a pick, for a card and for a set-aside i
   assert.equal(resumePoint({ ...run, chosenId: 'c1', design: '# D', handoff: 'h', language: 'Italian', designTranslated: '# T' }), 'finished');
   // A chosen id that no longer resolves falls back to the steps before a pick.
   assert.equal(resumePoint({ ...run, chosenId: 'c99' }), 'cards');
+});
+
+test('a judge id names its candidates in order, merged twins included', () => {
+  const pool = ['c1', 'c3', 'c9'].map((id) => candidate(id));
+  assert.deepEqual(candidatesNamed(pool, 'c3').map((c) => c.id), ['c3']);
+  assert.deepEqual(candidatesNamed(pool, 'c9, c3').map((c) => c.id), ['c9', 'c3']);
+  assert.deepEqual(candidatesNamed(pool, ' c1 ').map((c) => c.id), ['c1']);
+  assert.deepEqual(candidatesNamed(pool, 'c7'), []);
+  assert.deepEqual(candidatesNamed(undefined, 'c1'), []);
+});
+
+test('expand reads the idea and what must be gotten right, not the judging or the bookkeeping', () => {
+  const w: Winner = { ...winner('c1'), use: 'u', payoff: 'p', scores: { native: 5 }, recurs: true, sample: 2, priorRun: 'r', why_it_fits: 'w' };
+  assert.deepEqual(Object.keys(chosenForExpand(w)).sort(), ['delight_moment', 'leans_on', 'mechanism', 'must_get_right', 'payoff', 'risk', 'surface', 'title', 'use']);
+  assert.equal(chosenForExpand(w).must_get_right, 'g');
 });

@@ -9,7 +9,7 @@ import { bindLimits } from './limitsDialog';
 import { bindProjects, renderProjects, showProject } from './projectsView';
 import { renderReading } from './readingCard';
 import { onRunEvent, openRun, toggleActivity } from './runView';
-import { bindSeedPlay } from './seedPlay';
+import { bindSeedPlay, demoSeed } from './seedPlay';
 import { bindSettings } from './settingsDrawer';
 import { bindSetup, openSetup, refreshSetup } from './setupWizard';
 import { state } from './state';
@@ -42,6 +42,8 @@ async function init(): Promise<void> {
       state.reading = { runId: 'demo', path: state.project.path, line: 'Having a look at the rules of play.' };
       void renderReading();
     },
+    // --demo-seed: the toy under the open run, the seed in mid-air over the page; nothing runs.
+    demoSeed: () => demoSeed($('#wait-play')),
   };
   $('#btn-activity').addEventListener('click', toggleActivity);
   // The seed, wherever it is always the same one: in the top bar, as a seed on Home, as a sprout in the wizard.
