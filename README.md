@@ -14,7 +14,7 @@
 </p>
 
 > [!NOTE]
-> **Idea Designer 0.1.0 is out, the first public release.** Free, open source, for Windows 10 and 11, on your own Claude Code, Codex or OpenCode. [See what's in it](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0)
+> **Idea Designer 0.1.0 is out, the first public release.** Free, open source, for Windows 10 and 11, on your own Claude Code, Codex or OpenCode. [See what's in it](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0) · [What's new since then](CHANGELOG.md)
 
 > Idea Designer is free, and it runs on coffee. If it saved you an afternoon of prompting, a coffee keeps the next version coming ☕
 >

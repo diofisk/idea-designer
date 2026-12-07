@@ -14,7 +14,7 @@
 </p>
 
 > [!NOTE]
-> **Idea Designer 0.1.0이 나왔어요. 첫 공개 릴리스예요.** 무료이고 오픈 소스이며, Windows 10과 11에서 여러분의 Claude Code, Codex 또는 OpenCode로 돌아가요. [무엇이 들어 있는지 보기](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0)
+> **Idea Designer 0.1.0이 나왔어요. 첫 공개 릴리스예요.** 무료이고 오픈 소스이며, Windows 10과 11에서 여러분의 Claude Code, Codex 또는 OpenCode로 돌아가요. [무엇이 들어 있는지 보기](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0) · [그 뒤로 새로 바뀐 것](../../CHANGELOG.md) (영어)
 
 > Idea Designer는 무료이고, 커피로 돌아가요. 프롬프트 쓰느라 보낼 오후 한나절을 아꼈다면, 커피 한 잔이 다음 버전을 계속 만들게 해 줘요 ☕
 >

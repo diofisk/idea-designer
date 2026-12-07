@@ -14,7 +14,7 @@
 </p>
 
 > [!NOTE]
-> **Idea Designer 0.1.0 doli, versioni i parë publik.** Falas, me kod të hapur, për Windows 10 dhe 11, mbi Claude Code, Codex ose OpenCode tëndin. [Shiko çfarë ka brenda](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0)
+> **Idea Designer 0.1.0 doli, versioni i parë publik.** Falas, me kod të hapur, për Windows 10 dhe 11, mbi Claude Code, Codex ose OpenCode tëndin. [Shiko çfarë ka brenda](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0) · [Çfarë ka të re që atëherë](../../CHANGELOG.md) (në anglisht)
 
 > Idea Designer është falas dhe ecën me kafe. Nëse të kurseu një pasdite të tërë me prompte, një kafe e mban gjallë versionin e ardhshëm ☕
 >

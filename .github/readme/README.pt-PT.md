@@ -14,7 +14,7 @@
 </p>
 
 > [!NOTE]
-> **Já saiu o Idea Designer 0.1.0, a primeira versão pública.** Gratuito, de código aberto, para Windows 10 e 11, a funcionar com o teu próprio Claude Code, Codex ou OpenCode. [Vê o que traz](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0)
+> **Já saiu o Idea Designer 0.1.0, a primeira versão pública.** Gratuito, de código aberto, para Windows 10 e 11, a funcionar com o teu próprio Claude Code, Codex ou OpenCode. [Vê o que traz](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0) · [O que há de novo desde então](../../CHANGELOG.md) (em inglês)
 
 > O Idea Designer é gratuito, e funciona a café. Se te poupou uma tarde de prompts, um café faz com que a próxima versão continue a chegar ☕
 >

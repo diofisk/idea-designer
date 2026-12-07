@@ -14,7 +14,7 @@
 </p>
 
 > [!NOTE]
-> **Idea Designer 0.1.0 çıktı, ilk herkese açık sürüm.** Ücretsiz, açık kaynak, Windows 10 ve 11 için; senin kendi Claude Code, Codex ya da OpenCode'unla çalışır. [İçinde neler var, bak](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0)
+> **Idea Designer 0.1.0 çıktı, ilk herkese açık sürüm.** Ücretsiz, açık kaynak, Windows 10 ve 11 için; senin kendi Claude Code, Codex ya da OpenCode'unla çalışır. [İçinde neler var, bak](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0) · [O zamandan beri neler yeni](../../CHANGELOG.md) (İngilizce)
 
 > Idea Designer ücretsiz ve kahveyle çalışıyor. Seni bir öğleden sonralık istem yazma zahmetinden kurtardıysa, bir kahve bir sonraki sürümün gelmesini sağlar ☕
 >

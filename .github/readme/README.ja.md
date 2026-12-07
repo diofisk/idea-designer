@@ -14,7 +14,7 @@
 </p>
 
 > [!NOTE]
-> **Idea Designer 0.1.0 を公開しました。最初の一般公開リリースです。** 無料でオープンソース、Windows 10 と 11 に対応し、あなた自身の Claude Code、Codex、OpenCode の上で動きます。[内容を見る](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0)
+> **Idea Designer 0.1.0 を公開しました。最初の一般公開リリースです。** 無料でオープンソース、Windows 10 と 11 に対応し、あなた自身の Claude Code、Codex、OpenCode の上で動きます。[内容を見る](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0) · [その後の新機能](../../CHANGELOG.md)（英語）
 
 > Idea Designer は無料で、コーヒーで動いています。プロンプトを書くはずだった午後がひとつ浮いたなら、コーヒー一杯が次のバージョンにつながります ☕
 >

@@ -14,7 +14,7 @@
 </p>
 
 > [!NOTE]
-> **A apărut Idea Designer 0.1.0, prima versiune publică.** Gratuit, open source, pentru Windows 10 și 11, pe propriul tău Claude Code, Codex sau OpenCode. [Vezi ce conține](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0)
+> **A apărut Idea Designer 0.1.0, prima versiune publică.** Gratuit, open source, pentru Windows 10 și 11, pe propriul tău Claude Code, Codex sau OpenCode. [Vezi ce conține](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0) · [Ce e nou de atunci](../../CHANGELOG.md) (în engleză)
 
 > Idea Designer e gratuit și merge cu cafea. Dacă ți-a scutit o după-amiază de prompturi, o cafea ține următoarea versiune pe drum ☕
 >

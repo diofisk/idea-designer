@@ -14,7 +14,7 @@
 </p>
 
 > [!NOTE]
-> **Κυκλοφόρησε το Idea Designer 0.1.0, η πρώτη δημόσια έκδοση.** Δωρεάν, ανοιχτού κώδικα, για Windows 10 και 11, πάνω στο δικό σου Claude Code, Codex ή OpenCode. [Δες τι περιέχει](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0)
+> **Κυκλοφόρησε το Idea Designer 0.1.0, η πρώτη δημόσια έκδοση.** Δωρεάν, ανοιχτού κώδικα, για Windows 10 και 11, πάνω στο δικό σου Claude Code, Codex ή OpenCode. [Δες τι περιέχει](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0) · [Τι νέο υπάρχει από τότε](../../CHANGELOG.md) (στα αγγλικά)
 
 > Το Idea Designer είναι δωρεάν και δουλεύει με καφέ. Αν σου γλίτωσε ένα ολόκληρο απόγευμα με prompts, ένας καφές φέρνει την επόμενη έκδοση πιο κοντά ☕
 >

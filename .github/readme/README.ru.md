@@ -14,7 +14,7 @@
 </p>
 
 > [!NOTE]
-> **Вышел Idea Designer 0.1.0, первый публичный релиз.** Бесплатный, с открытым кодом, для Windows 10 и 11, работает на ваших собственных Claude Code, Codex или OpenCode. [Посмотреть, что в нем](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0)
+> **Вышел Idea Designer 0.1.0, первый публичный релиз.** Бесплатный, с открытым кодом, для Windows 10 и 11, работает на ваших собственных Claude Code, Codex или OpenCode. [Посмотреть, что в нем](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0) · [Что нового с тех пор](../../CHANGELOG.md) (на английском)
 
 > Idea Designer бесплатный, а работает он на кофе. Если он сэкономил вам полдня возни с промптами, кофе помогает выйти следующей версии ☕
 >

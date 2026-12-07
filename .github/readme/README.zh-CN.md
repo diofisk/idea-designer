@@ -14,7 +14,7 @@
 </p>
 
 > [!NOTE]
-> **Idea Designer 0.1.0 发布了，这是第一个公开版本。** 免费、开源，支持 Windows 10 和 11，运行在你自己的 Claude Code、Codex 或 OpenCode 上。[看看有什么新内容](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0)
+> **Idea Designer 0.1.0 发布了，这是第一个公开版本。** 免费、开源，支持 Windows 10 和 11，运行在你自己的 Claude Code、Codex 或 OpenCode 上。[看看有什么新内容](https://github.com/diofisk/idea-designer/releases/tag/v0.1.0) · [此后的更新](../../CHANGELOG.md)（英文）
 
 > Idea Designer 是免费的，它靠咖啡运转。如果它帮你省下了一下午写提示词的时间，一杯咖啡能让下一个版本继续到来 ☕
 >
