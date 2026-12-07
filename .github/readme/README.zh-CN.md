@@ -5,12 +5,10 @@
 <p align="center"><a href="https://github.com/diofisk/idea-designer/releases/latest/download/Idea-Designer-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-download-dark.png"><img src="btn-download-light.png" height="40" alt="下载 Windows 版"></picture></a>&nbsp;<a href="https://ideadesigner.app"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-site-dark.png"><img src="btn-site-light.png" height="40" alt="ideadesigner.app"></picture></a>&nbsp;<a href="https://github.com/diofisk/idea-designer/discussions"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-talk-dark.png"><img src="btn-talk-light.png" height="40" alt="Discussions"></picture></a>&nbsp;<a href="https://ko-fi.com/diofisk"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-coffee-dark.png"><img src="btn-coffee-light.png" height="40" alt="请我喝杯咖啡"></picture></a></p>
 
 <p align="center">
-  <a href="https://github.com/diofisk/idea-designer/releases/latest"><img src="https://img.shields.io/github/v/release/diofisk/idea-designer?style=flat-square&logo=github&label=release&color=5b9dff" alt="最新版本"></a>
-  <a href="https://github.com/diofisk/idea-designer/releases"><img src="https://img.shields.io/github/downloads/diofisk/idea-designer/total?style=flat-square&label=downloads&color=5b9dff" alt="下载量"></a>
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-5b9dff?style=flat-square" alt="许可证：AGPL-3.0"></a>
-  <img src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011-5b9dff?style=flat-square&logo=windows&logoColor=white" alt="Windows 10 和 11">
-  <img src="https://img.shields.io/badge/price-free-7fd1a2?style=flat-square" alt="价格：免费">
-  <a href="https://github.com/diofisk/idea-designer/stargazers"><img src="https://img.shields.io/github/stars/diofisk/idea-designer?style=flat-square&logo=github&color=5b9dff" alt="星标"></a>
+  <a href="https://github.com/diofisk/idea-designer/releases/latest"><img src="badges/release.svg" alt="最新版本"></a>
+  <a href="../../LICENSE"><img src="badges/licence.svg" alt="许可证：AGPL-3.0"></a>
+  <img src="badges/windows.svg" alt="Windows 10 和 11">
+  <img src="badges/price.svg" alt="价格：免费">
 </p>
 
 > [!NOTE]
@@ -25,10 +23,10 @@
 >
 > | | |
 > |:--|:--|
-> | <a href="https://github.com/diofisk/idea-designer/discussions"><img src="https://img.shields.io/github/discussions/diofisk/idea-designer?style=flat-square&logo=github&label=discussions&color=5b9dff" alt="Discussions"></a> | 想法、问题和值得一看的运行结果，请发到 [Discussions](https://github.com/diofisk/idea-designer/discussions) |
-> | <a href="https://github.com/diofisk/idea-designer/issues"><img src="https://img.shields.io/github/issues/diofisk/idea-designer?style=flat-square&logo=github&label=issues&color=5b9dff" alt="Issues"></a> | 有东西坏了？开一个 [issue](https://github.com/diofisk/idea-designer/issues/new/choose) |
-> | <a href="https://github.com/diofisk"><img src="https://img.shields.io/github/followers/diofisk?style=flat-square&logo=github&label=followers&color=24292f" alt="GitHub 关注者"></a> | 更多项目在 [GitHub](https://github.com/diofisk) 上 |
-> | <a href="https://github.com/diofisk/idea-designer/stargazers"><img src="https://img.shields.io/badge/%E2%AD%90-star%20it-f5b73c?style=flat-square" alt="点个星标"></a> | 请不了咖啡？点个星标，帮助比你想象的要大 |
+> | <a href="https://github.com/diofisk/idea-designer/discussions"><img src="badges/discussions.svg" alt="Discussions"></a> | 想法、问题和值得一看的运行结果，请发到 [Discussions](https://github.com/diofisk/idea-designer/discussions) |
+> | <a href="https://github.com/diofisk/idea-designer/issues"><img src="badges/issues.svg" alt="Issues"></a> | 有东西坏了？开一个 [issue](https://github.com/diofisk/idea-designer/issues/new/choose) |
+> | <a href="https://github.com/diofisk"><img src="badges/github.svg" alt="GitHub 关注者"></a> | 更多项目在 [GitHub](https://github.com/diofisk) 上 |
+> | <a href="https://github.com/diofisk/idea-designer/stargazers"><img src="badges/star.svg" alt="点个星标"></a> | 请不了咖啡？点个星标，帮助比你想象的要大 |
 
 <h3 align="center">找聊天机器人要点子，得到的点子放进谁的项目都行。</h3>
 

@@ -5,12 +5,10 @@
 <p align="center"><a href="https://github.com/diofisk/idea-designer/releases/latest/download/Idea-Designer-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-download-dark.png"><img src="btn-download-light.png" height="40" alt="Downloaden voor Windows"></picture></a>&nbsp;<a href="https://ideadesigner.app"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-site-dark.png"><img src="btn-site-light.png" height="40" alt="ideadesigner.app"></picture></a>&nbsp;<a href="https://github.com/diofisk/idea-designer/discussions"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-talk-dark.png"><img src="btn-talk-light.png" height="40" alt="Discussies"></picture></a>&nbsp;<a href="https://ko-fi.com/diofisk"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-coffee-dark.png"><img src="btn-coffee-light.png" height="40" alt="Trakteer me op een koffie"></picture></a></p>
 
 <p align="center">
-  <a href="https://github.com/diofisk/idea-designer/releases/latest"><img src="https://img.shields.io/github/v/release/diofisk/idea-designer?style=flat-square&logo=github&label=release&color=5b9dff" alt="Nieuwste versie"></a>
-  <a href="https://github.com/diofisk/idea-designer/releases"><img src="https://img.shields.io/github/downloads/diofisk/idea-designer/total?style=flat-square&label=downloads&color=5b9dff" alt="Downloads"></a>
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-5b9dff?style=flat-square" alt="Licentie: AGPL-3.0"></a>
-  <img src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011-5b9dff?style=flat-square&logo=windows&logoColor=white" alt="Windows 10 en 11">
-  <img src="https://img.shields.io/badge/price-free-7fd1a2?style=flat-square" alt="Prijs: gratis">
-  <a href="https://github.com/diofisk/idea-designer/stargazers"><img src="https://img.shields.io/github/stars/diofisk/idea-designer?style=flat-square&logo=github&color=5b9dff" alt="Sterren"></a>
+  <a href="https://github.com/diofisk/idea-designer/releases/latest"><img src="badges/release.svg" alt="Nieuwste versie"></a>
+  <a href="../../LICENSE"><img src="badges/licence.svg" alt="Licentie: AGPL-3.0"></a>
+  <img src="badges/windows.svg" alt="Windows 10 en 11">
+  <img src="badges/price.svg" alt="Prijs: gratis">
 </p>
 
 > [!NOTE]
@@ -25,10 +23,10 @@
 >
 > | | |
 > |:--|:--|
-> | <a href="https://github.com/diofisk/idea-designer/discussions"><img src="https://img.shields.io/github/discussions/diofisk/idea-designer?style=flat-square&logo=github&label=discussions&color=5b9dff" alt="Discussies"></a> | Ideeën, vragen en runs die het laten zien waard zijn horen in [Discussions](https://github.com/diofisk/idea-designer/discussions) |
-> | <a href="https://github.com/diofisk/idea-designer/issues"><img src="https://img.shields.io/github/issues/diofisk/idea-designer?style=flat-square&logo=github&label=issues&color=5b9dff" alt="Issues"></a> | Iets kapot? Open een [issue](https://github.com/diofisk/idea-designer/issues/new/choose) |
-> | <a href="https://github.com/diofisk"><img src="https://img.shields.io/github/followers/diofisk?style=flat-square&logo=github&label=followers&color=24292f" alt="Volgers op GitHub"></a> | Meer projecten op [GitHub](https://github.com/diofisk) |
-> | <a href="https://github.com/diofisk/idea-designer/stargazers"><img src="https://img.shields.io/badge/%E2%AD%90-star%20it-f5b73c?style=flat-square" alt="Geef een ster"></a> | Geen koffie kunnen kopen? Een ster helpt meer dan je denkt |
+> | <a href="https://github.com/diofisk/idea-designer/discussions"><img src="badges/discussions.svg" alt="Discussies"></a> | Ideeën, vragen en runs die het laten zien waard zijn horen in [Discussions](https://github.com/diofisk/idea-designer/discussions) |
+> | <a href="https://github.com/diofisk/idea-designer/issues"><img src="badges/issues.svg" alt="Issues"></a> | Iets kapot? Open een [issue](https://github.com/diofisk/idea-designer/issues/new/choose) |
+> | <a href="https://github.com/diofisk"><img src="badges/github.svg" alt="Volgers op GitHub"></a> | Meer projecten op [GitHub](https://github.com/diofisk) |
+> | <a href="https://github.com/diofisk/idea-designer/stargazers"><img src="badges/star.svg" alt="Geef een ster"></a> | Geen koffie kunnen kopen? Een ster helpt meer dan je denkt |
 
 <h3 align="center">Vraag een chat om ideeën en je krijgt ideeën die bij ieders project zouden passen.</h3>
 

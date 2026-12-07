@@ -5,12 +5,10 @@
 <p align="center"><a href="https://github.com/diofisk/idea-designer/releases/latest/download/Idea-Designer-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-download-dark.png"><img src="btn-download-light.png" height="40" alt="Windows için indir"></picture></a>&nbsp;<a href="https://ideadesigner.app"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-site-dark.png"><img src="btn-site-light.png" height="40" alt="ideadesigner.app"></picture></a>&nbsp;<a href="https://github.com/diofisk/idea-designer/discussions"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-talk-dark.png"><img src="btn-talk-light.png" height="40" alt="Tartışmalar"></picture></a>&nbsp;<a href="https://ko-fi.com/diofisk"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-coffee-dark.png"><img src="btn-coffee-light.png" height="40" alt="Bana bir kahve ısmarla"></picture></a></p>
 
 <p align="center">
-  <a href="https://github.com/diofisk/idea-designer/releases/latest"><img src="https://img.shields.io/github/v/release/diofisk/idea-designer?style=flat-square&logo=github&label=release&color=5b9dff" alt="Son sürüm"></a>
-  <a href="https://github.com/diofisk/idea-designer/releases"><img src="https://img.shields.io/github/downloads/diofisk/idea-designer/total?style=flat-square&label=downloads&color=5b9dff" alt="İndirmeler"></a>
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-5b9dff?style=flat-square" alt="Lisans: AGPL-3.0"></a>
-  <img src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011-5b9dff?style=flat-square&logo=windows&logoColor=white" alt="Windows 10 ve 11">
-  <img src="https://img.shields.io/badge/price-free-7fd1a2?style=flat-square" alt="Fiyat: ücretsiz">
-  <a href="https://github.com/diofisk/idea-designer/stargazers"><img src="https://img.shields.io/github/stars/diofisk/idea-designer?style=flat-square&logo=github&color=5b9dff" alt="Yıldızlar"></a>
+  <a href="https://github.com/diofisk/idea-designer/releases/latest"><img src="badges/release.svg" alt="Son sürüm"></a>
+  <a href="../../LICENSE"><img src="badges/licence.svg" alt="Lisans: AGPL-3.0"></a>
+  <img src="badges/windows.svg" alt="Windows 10 ve 11">
+  <img src="badges/price.svg" alt="Fiyat: ücretsiz">
 </p>
 
 > [!NOTE]
@@ -25,10 +23,10 @@
 >
 > | | |
 > |:--|:--|
-> | <a href="https://github.com/diofisk/idea-designer/discussions"><img src="https://img.shields.io/github/discussions/diofisk/idea-designer?style=flat-square&logo=github&label=discussions&color=5b9dff" alt="Tartışmalar"></a> | Fikirler, sorular ve göstermeye değer çalıştırmalar [Discussions](https://github.com/diofisk/idea-designer/discussions) bölümüne |
-> | <a href="https://github.com/diofisk/idea-designer/issues"><img src="https://img.shields.io/github/issues/diofisk/idea-designer?style=flat-square&logo=github&label=issues&color=5b9dff" alt="Issue'lar"></a> | Bir şey mi bozuldu? Bir [issue](https://github.com/diofisk/idea-designer/issues/new/choose) aç |
-> | <a href="https://github.com/diofisk"><img src="https://img.shields.io/github/followers/diofisk?style=flat-square&logo=github&label=followers&color=24292f" alt="GitHub takipçileri"></a> | Daha fazla proje [GitHub](https://github.com/diofisk)'da |
-> | <a href="https://github.com/diofisk/idea-designer/stargazers"><img src="https://img.shields.io/badge/%E2%AD%90-star%20it-f5b73c?style=flat-square" alt="Yıldız ver"></a> | Kahve ısmarlayamıyor musun? Bir yıldız sandığından çok işe yarar |
+> | <a href="https://github.com/diofisk/idea-designer/discussions"><img src="badges/discussions.svg" alt="Tartışmalar"></a> | Fikirler, sorular ve göstermeye değer çalıştırmalar [Discussions](https://github.com/diofisk/idea-designer/discussions) bölümüne |
+> | <a href="https://github.com/diofisk/idea-designer/issues"><img src="badges/issues.svg" alt="Issue'lar"></a> | Bir şey mi bozuldu? Bir [issue](https://github.com/diofisk/idea-designer/issues/new/choose) aç |
+> | <a href="https://github.com/diofisk"><img src="badges/github.svg" alt="GitHub takipçileri"></a> | Daha fazla proje [GitHub](https://github.com/diofisk)'da |
+> | <a href="https://github.com/diofisk/idea-designer/stargazers"><img src="badges/star.svg" alt="Yıldız ver"></a> | Kahve ısmarlayamıyor musun? Bir yıldız sandığından çok işe yarar |
 
 <h3 align="center">Bir sohbetten fikir istersen, herkesin projesine uyabilecek fikirler alırsın.</h3>
 

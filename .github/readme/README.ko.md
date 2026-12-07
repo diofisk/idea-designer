@@ -5,12 +5,10 @@
 <p align="center"><a href="https://github.com/diofisk/idea-designer/releases/latest/download/Idea-Designer-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-download-dark.png"><img src="btn-download-light.png" height="40" alt="Windows용 다운로드"></picture></a>&nbsp;<a href="https://ideadesigner.app"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-site-dark.png"><img src="btn-site-light.png" height="40" alt="ideadesigner.app"></picture></a>&nbsp;<a href="https://github.com/diofisk/idea-designer/discussions"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-talk-dark.png"><img src="btn-talk-light.png" height="40" alt="Discussions"></picture></a>&nbsp;<a href="https://ko-fi.com/diofisk"><picture><source media="(prefers-color-scheme: dark)" srcset="btn-coffee-dark.png"><img src="btn-coffee-light.png" height="40" alt="커피 한 잔 사 주기"></picture></a></p>
 
 <p align="center">
-  <a href="https://github.com/diofisk/idea-designer/releases/latest"><img src="https://img.shields.io/github/v/release/diofisk/idea-designer?style=flat-square&logo=github&label=release&color=5b9dff" alt="최신 릴리스"></a>
-  <a href="https://github.com/diofisk/idea-designer/releases"><img src="https://img.shields.io/github/downloads/diofisk/idea-designer/total?style=flat-square&label=downloads&color=5b9dff" alt="다운로드 수"></a>
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-5b9dff?style=flat-square" alt="라이선스: AGPL-3.0"></a>
-  <img src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011-5b9dff?style=flat-square&logo=windows&logoColor=white" alt="Windows 10 및 11">
-  <img src="https://img.shields.io/badge/price-free-7fd1a2?style=flat-square" alt="가격: 무료">
-  <a href="https://github.com/diofisk/idea-designer/stargazers"><img src="https://img.shields.io/github/stars/diofisk/idea-designer?style=flat-square&logo=github&color=5b9dff" alt="스타"></a>
+  <a href="https://github.com/diofisk/idea-designer/releases/latest"><img src="badges/release.svg" alt="최신 릴리스"></a>
+  <a href="../../LICENSE"><img src="badges/licence.svg" alt="라이선스: AGPL-3.0"></a>
+  <img src="badges/windows.svg" alt="Windows 10 및 11">
+  <img src="badges/price.svg" alt="가격: 무료">
 </p>
 
 > [!NOTE]
@@ -25,10 +23,10 @@
 >
 > | | |
 > |:--|:--|
-> | <a href="https://github.com/diofisk/idea-designer/discussions"><img src="https://img.shields.io/github/discussions/diofisk/idea-designer?style=flat-square&logo=github&label=discussions&color=5b9dff" alt="Discussions"></a> | 아이디어, 질문, 자랑하고 싶은 실행 결과는 [Discussions](https://github.com/diofisk/idea-designer/discussions)로 |
-> | <a href="https://github.com/diofisk/idea-designer/issues"><img src="https://img.shields.io/github/issues/diofisk/idea-designer?style=flat-square&logo=github&label=issues&color=5b9dff" alt="Issues"></a> | 뭔가 고장 났나요? [이슈](https://github.com/diofisk/idea-designer/issues/new/choose)를 열어 주세요 |
-> | <a href="https://github.com/diofisk"><img src="https://img.shields.io/github/followers/diofisk?style=flat-square&logo=github&label=followers&color=24292f" alt="GitHub 팔로워"></a> | 다른 프로젝트는 [GitHub](https://github.com/diofisk)에 있어요 |
-> | <a href="https://github.com/diofisk/idea-designer/stargazers"><img src="https://img.shields.io/badge/%E2%AD%90-star%20it-f5b73c?style=flat-square" alt="스타 누르기"></a> | 커피는 어렵다면? 스타 하나가 생각보다 큰 힘이 돼요 |
+> | <a href="https://github.com/diofisk/idea-designer/discussions"><img src="badges/discussions.svg" alt="Discussions"></a> | 아이디어, 질문, 자랑하고 싶은 실행 결과는 [Discussions](https://github.com/diofisk/idea-designer/discussions)로 |
+> | <a href="https://github.com/diofisk/idea-designer/issues"><img src="badges/issues.svg" alt="Issues"></a> | 뭔가 고장 났나요? [이슈](https://github.com/diofisk/idea-designer/issues/new/choose)를 열어 주세요 |
+> | <a href="https://github.com/diofisk"><img src="badges/github.svg" alt="GitHub 팔로워"></a> | 다른 프로젝트는 [GitHub](https://github.com/diofisk)에 있어요 |
+> | <a href="https://github.com/diofisk/idea-designer/stargazers"><img src="badges/star.svg" alt="스타 누르기"></a> | 커피는 어렵다면? 스타 하나가 생각보다 큰 힘이 돼요 |
 
 <h3 align="center">채팅에 아이디어를 물어보면, 누구의 프로젝트에나 들어맞을 아이디어가 나와요.</h3>
 
