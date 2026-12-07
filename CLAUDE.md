@@ -52,5 +52,6 @@ This file holds only what every session needs. The mechanisms, the dates and the
 - Every step works in English; a translation is display-only and never fails a run.
 - Every piece of text the window shows is a message in `src/renderer/i18n/en.ts`, used through `t()` or `data-i18n`; none is written in the code or the markup. A new or changed message goes into every `i18n/<tag>.json` too (the compiler names the files that lack it; `node scripts/i18n.mjs check all` checks the rest).
 - Runs saved by older versions must keep opening: a new field on a run record is optional, and the renderer tolerates its absence.
+- A change a user would notice adds a line to `CHANGELOG.md` under "Coming in the next version", in plain words (`build.md`).
 - Keep each fact in one place: the comment at the code says what it does, the rule file says why it was decided.
 - Bash heredocs with prose apostrophes fail in this environment; write prose files with the Write tool. The same goes for a script passed inline (`node -e "…"` holding backticks or `${}`): bash expands them and the script runs half-applied, so write the script to a file first, or use Edit.
