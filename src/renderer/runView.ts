@@ -113,9 +113,55 @@ function renderLive(): void {
   const stage = $('#stage');
   const box = stage.querySelector<HTMLElement>('[data-live]');
   if (!box || (!state.live && box.hasAttribute('data-swap'))) return renderStage();
+  // Redrawing would wipe a selection in the box: hold the text back until it is let go (catchUpLive()).
+  if (selecting(box)) {
+    liveHeld = true;
+    return;
+  }
+  liveHeld = false;
   const nearBottom = stage.scrollHeight - stage.scrollTop - stage.clientHeight < 80;
   box.innerHTML = md(state.live);
   if (nearBottom && state.run?.status === 'running') stage.scrollTop = stage.scrollHeight;
+}
+
+/** True while text arrived that the live box has not shown because a selection was in it. */
+let liveHeld = false;
+
+/** True while the mouse button went down in the live box and is still held: a selection may be starting there. */
+let pressingLive = false;
+
+/** Whether part of the box is selected, or a selection is being dragged in it. */
+function selecting(box: HTMLElement): boolean {
+  if (pressingLive) return true;
+  const sel = document.getSelection();
+  if (!sel || sel.isCollapsed || !sel.rangeCount) return false;
+  return box.contains(sel.getRangeAt(0).commonAncestorContainer);
+}
+
+/** Once the selection is let go (a click elsewhere, or a copy and a click), the held text shows in one go. */
+function catchUpLive(): void {
+  if (!liveHeld) return;
+  const box = document.querySelector<HTMLElement>('#stage [data-live]');
+  if (!box) {
+    liveHeld = false;
+    return;
+  }
+  if (!selecting(box)) scheduleLive();
+}
+
+/** Lets text being streamed be selected and copied: called once from app.ts. */
+export function bindLiveSelection(): void {
+  document.addEventListener('pointerdown', (e) => {
+    pressingLive = e.button === 0 && e.target instanceof Element && !!e.target.closest('#stage [data-live]');
+  });
+  const release = () => {
+    if (!pressingLive) return;
+    pressingLive = false;
+    catchUpLive();
+  };
+  document.addEventListener('pointerup', release);
+  window.addEventListener('blur', release);
+  document.addEventListener('selectionchange', catchUpLive);
 }
 
 let liveDirty = false;

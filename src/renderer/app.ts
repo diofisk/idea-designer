@@ -8,7 +8,7 @@ import { showLanguage } from './language';
 import { bindLimits } from './limitsDialog';
 import { bindProjects, renderProjects, showProject } from './projectsView';
 import { renderReading } from './readingCard';
-import { onRunEvent, openRun, toggleActivity } from './runView';
+import { bindLiveSelection, onRunEvent, openRun, toggleActivity } from './runView';
 import { bindSeedPlay, demoSeed } from './seedPlay';
 import { bindSettings } from './settingsDrawer';
 import { bindSetup, openSetup, refreshSetup } from './setupWizard';
@@ -51,6 +51,7 @@ async function init(): Promise<void> {
   $('#hero-buddy').innerHTML = buddy(0, 'idle', 60);
   $('#setup-buddy').innerHTML = buddy(1, 'idle', 26);
   bindSeedPlay();
+  bindLiveSelection();
   // The paged lists hold more in a big window: when the window becomes one, or stops being one, the list in view is redrawn.
   bigWindow.addEventListener('change', () => {
     if (!$('#view-home').classList.contains('hidden')) void renderProjects();
